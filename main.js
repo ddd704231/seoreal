@@ -561,40 +561,40 @@ const LYRICS = [
 ];
 /* 트랙: 음원(src)이 있는 곡만 누를 수 있음. 가사는 [시작 초, 가사] — 비어 있으면 'LYRICS COMING SOON' */
 const PREMONITION_LYRICS = [ // 음성 인식으로 맞춘 타이밍
-  [3.0, "Something moves beneath the ground"],
-  [6.4, "Familiar in an unfamiliar sound"],
-  [10.7, "눈을 감아도 선명해"],
+  [3.1, "Something moves beneath the ground"],
+  [6.8, "Familiar in an unfamiliar sound"],
+  [11.2, "눈을 감아도 선명해"],
   [14.4, "아직 오지 않은 장면에"],
-  [16.7, "Every shadow, every sign"],
-  [18.7, "Draws me to another time"],
+  [16.9, "Every shadow, every sign"],
+  [18.9, "Draws me to another time"],
   [21.2, "어디선가 밀려와"],
-  [24.4, "이미 시작된 것 같아"],
-  [26.7, "Closer, closer"],
-  [29.1, "I can feel the motion"],
-  [32.1, "Deeper, deeper"],
-  [33.9, "Into the unknown"],
+  [24.5, "이미 시작된 것 같아"],
+  [26.8, "Closer, closer"],
+  [29.4, "I can feel the motion"],
+  [31.9, "Deeper, deeper"],
+  [34.2, "Into the unknown"],
   [36.4, "I feel it coming"],
-  [39.1, "Coming over me"],
-  [40.8, "Before the moment"],
-  [43.0, "Before reality"],
-  [46.1, "One breath in"],
-  [47.4, "I know it before it begins"],
+  [39.2, "Coming over me"],
+  [41.3, "Before the moment"],
+  [43.4, "Before reality"],
+  [45.6, "One breath in"],
+  [47.6, "I know it before it begins"],
   [50.0, "Premonition"],
-  [50.7, "This is where it all begins"],
-  [74.7, "Under the same sky"],
-  [78.5, "Caught in the same time"],
-  [80.9, "Following the same light"],
-  [83.4, "Everything aligns"],
-  [85.5, "같은 꿈에 닿은 밤"],
-  [86.9, "아직 오지 않은 내일"],
-  [89.9, "I feel it coming"],
+  [51.1, "This is where it all begins"],
+  [75.2, "Under the same sky"],
+  [78.8, "Caught in the same time"],
+  [80.8, "Following the same light"],
+  [83.6, "Everything aligns"],
+  [85.4, "같은 꿈에 닿은 밤"],
+  [87.4, "아직 오지 않은 내일"],
+  [90.5, "I feel it coming"],
   [92.0, "Coming over me"],
-  [94.5, "Beyond the silence"],
-  [96.9, "Beyond reality"],
-  [99.9, "One breath in"],
+  [95.1, "Beyond the silence"],
+  [97.3, "Beyond reality"],
+  [99.4, "One breath in"],
   [101.5, "I know it before it begins"],
   [103.9, "Premonition"],
-  [104.6, "This is where it all begins"],
+  [104.9, "This is where it all begins"],
 ];
 const QUESTION_BOX_LYRICS = [
   [8.7, "Mm, signal on"],
@@ -650,14 +650,302 @@ const QUESTION_BOX_LYRICS = [
   [136.2, "Question box, ooh"],
   [146.1, "Question box"],
 ];
+/* Rationalization 가사 싱크 — 음성 인식 타이밍 */
+const RATIONALIZATION_LYRICS = [
+  [15.7, "You found me in a dream"],
+  [19.9, "달빛이 그린 원 속에"],
+  [23.4, "Same face, different sky"],
+  [25.8, "I knew you all my life"],
+  [28.2, "They wrote my every line"],
+  [30.6, "정해진 끝, 정해진 길"],
+  [32.7, "But you showed me the other side"],
+  [36.3, "And now it's mine"],
+  [38.6, "Before the morning comes"],
+  [41.9, "Before the moon is gone"],
+  [46.4, "Hold on, hold on"],
+  [60.7, "Last light, last light"],
+  [62.6, "꿈이 끝나기 전에"],
+  [64.0, "Last light, last light"],
+  [65.3, "Remember me tonight"],
+  [66.8, "Last light, last light"],
+  [68.2, "Out of orbit, out of time"],
+  [72.4, "Last light, last light"],
+  [76.6, "Goodbye, other side"],
+  [82.3, "Moon gray, silver haze, 끝난 궤도 위에"],
+  [85.4, "원본도 복제도 아냐, I'm the one who decides"],
+  [88.3, "정해진 결말 위로 다시 써 내린 line"],
+  [91.0, "My voice rewrites the future, 이게 나의 sign"],
+  [93.7, "If I dream again"],
+  [96.0, "너를 먼저 부를게"],
+  [98.8, "If I dream again"],
+  [104.9, "Last light, last light"],
+  [107.3, "꿈이 끝나기 전에"],
+  [108.6, "Last light, last light"],
+  [110.0, "Remember me tonight"],
+  [111.5, "Last light, last light"],
+  [112.9, "Out of orbit, out of time"],
+  [117.0, "Last light, last light"],
+  [121.3, "Goodbye, other side"],
+  [135.5, "Last light, last light"],
+  [140.3, "Last light..."],
+  [146.8, "잘 자, 또 다른 나"],
+];
 const TRACKS = [
   { name: 'Premonition', src: 'assets/music/premonition.mp3', lyrics: PREMONITION_LYRICS, start: 3.1, end: 140.3 },
   { name: 'Question box', src: 'assets/music/question-box.mp3', lyrics: QUESTION_BOX_LYRICS, start: 3.2 },
   { name: 'Out of orbit', src: 'assets/music/out-of-orbit.mp3', lyrics: LYRICS, title: true },
-  { name: 'Rationalization', src: '', lyrics: [] }
+  { name: 'Rationalization', src: 'assets/music/rationalization.mp3', lyrics: RATIONALIZATION_LYRICS, start: 2.4 }
 ];
 
 /* 미공개 페이지: 메뉴에서 누르면 '준비 중' 화면 (원래 내용은 PANELS_LATER에 보관 → 공개할 때 PANELS로 옮기면 됨) */
+/* ───── 스토리: 레퍼런스처럼 [번호] 라벨 · 내용 · [메타] 3열의 촘촘한 정보 레이아웃 ───── */
+const MV_URL = 'https://www.youtube.com/watch?v=Jy6bISvOD18';
+const MV_STILLS = Array.from({ length: 12 }, (_, i) => `assets/story/mv-${String(i + 1).padStart(2, '0')}.jpg`);
+const sc = t => `<span data-sc>${t}</span>`; // 해독되듯 글자가 바뀌며 나타나는 텍스트
+const sxRow = (no, label, items, cls = '') => `<div class="sx-row sg-c ${cls}"><p class="sx-l">${sc(`[ ${no} ] ${label}`)}</p><ul class="sx-v">${items.map(([v, m, attr = '']) => `<li ${attr}><span class="sx-i">${v}</span><span class="sx-m">${m ? `[ ${m} ]` : ''}</span></li>`).join('')}</ul></div>`;
+const storyPage = () => `
+<div class="sg" id="pTitle" aria-label="SEOREAL STORY">
+  <section class="sx-hero">
+    <div class="sx-top">
+      <div class="sx-intro">
+        <p class="sx-w">${sc('[ © ] 2026 SEOREAL')}</p>
+        <p class="sx-d">A four-member AI idol project<br>from a parallel universe.</p>
+        <p class="sx-w sx-gap">${sc('[ 01 ] Watch')}</p>
+        <p class="sx-d"><a href="${MV_URL}" target="_blank" rel="noopener">Out of Orbit ↗</a></p>
+        <p class="sx-w">${sc('[ 02 ] Listen')}</p>
+        <p class="sx-d"><a href="#music">Premonition, Question box,<br>Out of Orbit, Rationalization</a></p>
+      </div>
+      <figure class="sx-pic" aria-hidden="true"><img class="sx-moon" src="assets/story/phase-0.png" alt="">
+        ${MEMBERS.map(([, k]) => `<img class="sx-face" data-k="${k}" src="assets/members/${k}-face.jpg" alt="" loading="lazy">`).join('')}
+        <figcaption>${sc('[ Phase 01 / 07 ]')}</figcaption></figure>
+    </div>
+    <div class="sx-rows">
+      ${sxRow('03', 'Members', MEMBERS.map(([n, k, no, role, bd]) => [`${sc(n)}`, `${role} / ${bd}`, `data-face="${k}"`]))}
+      ${sxRow('04', 'Contents', [['<a href="#sx-about">About the project</a>', '00'], ['<a href="#sx-name">Brand name</a>', '01'], ['<a href="#sx-mv">Music video</a>', '02']])}
+      ${sxRow('05', 'Credits', [['Dakyung Kim &amp; Heeyeon Kim', 'Design'], ['Prof. Daeki Shim', 'Advisor'], ['Sejong SclassX · ScX', '2026 Graphic Design: AI Lab']])}
+    </div>
+  </section>
+
+  <section class="sx-sec" id="sx-about">
+    <div class="sx-row sg-c"><p class="sx-l">${sc('[ 00 ] About the project')}</p>
+      <div class="sx-body"><figure class="sx-twins"><img src="assets/story/twins.png" alt="서로 마주 보는 빛나는 두 소녀의 옆모습" loading="lazy" data-lb></figure></div></div>
+    <div class="sx-row sg-c"><p class="sx-l sx-sub">The Project</p>
+      <div class="sx-body sx-bi"><p class="kr">SEOREAL(시어리얼)은 독자적인 세계관을 기반으로 한 4인조 AI 아이돌 프로젝트입니다. 평행우주 속 또 다른 자아라는 설정을 바탕으로 두 디자이너의 실제 얼굴을 AI로 재현하여, 원본과 복제의 경계, 인간의 대체 가능성, 인간다움의 본질에 대한 질문을 던집니다. 비주얼 아이덴티티부터 음악, 뮤직비디오, 앨범 및 굿즈까지 하나의 서사로 연결된 브랜드를 구축했습니다.</p>
+      <p>SEOREAL is a four-member AI idol project built around an original fictional universe. Inspired by parallel selves, we recreated two designers’ faces using AI to explore the boundary between original and replica, human replaceability, and the essence of humanity. Visual identity, music, music videos, albums, and merchandise are united by a single narrative.</p></div></div>
+    <div class="sx-row sg-c"><p class="sx-l sx-sub">The World</p>
+      <div class="sx-body sx-bi"><p class="kr">모든 인간의 운명이 이미 정해진 세계, 네 소녀는 꿈속 지령에 이끌려 달빛이 만들어 낸 암호를 해독하고 평행우주 속 또 다른 자신과 마주합니다. 감춰진 미래의 진실을 세상에 알리기 위해, 정해진 운명과 자유의지 사이에서 자신만의 선택을 내립니다.</p>
+      <p>In a world where every fate is already decided, four girls follow commands from their dreams, decode a cipher made by moonlight, and encounter their alternate selves. Seeking to reveal the hidden future, they face a choice between fate and free will.</p></div></div>
+  </section>
+
+  <section class="sx-sec" id="sx-name">
+    <div class="sx-row sg-c"><p class="sx-l">${sc('[ 01 ] Brand name')}</p>
+      <div class="sx-body"><figure class="sx-logo">${vid('assets/story/logo-play.mp4')}</figure></div></div>
+    <div class="sx-row sg-c"><p class="sx-l sx-sub">See · Oracle · Real</p>
+      <ul class="sx-v sx-name">${[['SEE', '보다'], ['ORACLE', '신탁'], ['REAL', '진실']].map(([e, k]) => `<li><span class="sx-i"><b>${sc(e)}</b></span><span class="sx-m">[ ${k} ]</span></li>`).join('')}</ul></div>
+    <div class="sx-row sg-c"><p class="sx-l sx-sub">Meaning</p>
+      <div class="sx-body sx-bi"><p class="kr">SEOREAL은 SEE(보다), ORACLE(신탁), REAL(진실)을 결합한 합성어로 신탁을 통해 진실을 본다는 의미를 담고 있습니다. 꿈 속 지령과 크롭서클로 전해진 계시를 따라 감춰진 미래의 진실을 마주하는 네 소녀의 서사를 상징합니다. 발음은 Surreal(초현실적인)과 비슷하게 하여, 평행우주라는 세계관 속에서 또 다른 자신과 숨겨진 진실을 마주한다는 초현실적인 세계관을 표현합니다.</p>
+      <p>SEOREAL blends SEE, ORACLE, and REAL: seeing the truth through an oracle. It stands for four girls who follow signs from their dreams and crop circles to uncover the hidden truth about the future. Pronounced like [surreal], the name evokes a parallel-universe world where they meet their other selves and face a truth.</p></div></div>
+  </section>
+
+  <section class="sx-sec" id="sx-mv">
+    <div class="sx-row sg-c"><p class="sx-l">${sc('[ 02 ] Music video')}</p><p class="sx-body sx-d">Out of Orbit — 12 frames in orbit.</p></div>
+    <div class="sx-oval sg-c">
+      ${MV_STILLS.map((s, i) => `<figure class="sx-st"><img src="${s}" alt="뮤직비디오 Out of Orbit 스틸컷 ${i + 1}" loading="lazy" data-lb></figure>`).join('')}
+      <a class="sx-mvl" href="${MV_URL}" target="_blank" rel="noopener"><b>Out of Orbit</b><span>[ Watch on YouTube ↗ ]</span></a>
+    </div>
+  </section>
+</div>`;
+const SCR_CH = 'SEORALCIPHMN0123456789◐◑○●/';
+function scramble(el, delay = 0) { // 암호를 해독하듯 글자가 무작위로 돌다가 제자리를 찾음
+  const t = el.dataset.t ?? (el.dataset.t = el.textContent);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  clearInterval(el._sc); let f = -Math.round(delay / 30);
+  el._sc = setInterval(() => {
+    f++; const k = Math.max(0, f) / 1.6;
+    el.textContent = [...t].map((c, i) => c === ' ' || i < k ? c : SCR_CH[Math.random() * SCR_CH.length | 0]).join('');
+    if (k >= t.length) { clearInterval(el._sc); el.textContent = t; }
+  }, 30);
+}
+function initStory() {
+  const root = pBody.querySelector('.sg'); if (!root) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('[data-sc]').forEach((s, i) => scramble(s, i * 90)); io.unobserve(e.target); } }), { root: panel, rootMargin: '0px 0px -6% 0px' });
+  root.querySelectorAll('.sg-c').forEach(c => io.observe(c));
+  root.querySelectorAll('.sx-hero [data-sc]').forEach((s, i) => scramble(s, 200 + i * 70));
+  root.querySelectorAll('.sx-row li').forEach(li => li.addEventListener('mouseenter', () => li.querySelectorAll('[data-sc]').forEach(s => scramble(s))));
+  root.querySelectorAll('a[href^="#sx-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = root.querySelector(a.getAttribute('href')); panel.scrollTo({ top: panel.scrollTop + t.getBoundingClientRect().top - 40, behavior: 'smooth' }); }));
+  // 오른쪽 위 사진 칸: 달이 위상을 바꾸며 공전 · 멤버 이름에 올리면 증명사진
+  const pic = root.querySelector('.sx-pic'), moon = pic.querySelector('.sx-moon'), cap = pic.querySelector('figcaption [data-sc]');
+  const ph = [0, 1, 2, 3, 4, 5, 6]; ph.forEach(p => { new Image().src = `assets/story/phase-${p}.png`; });
+  let pi = 0, face = null;
+  const tick = setInterval(() => {
+    if (!root.isConnected) return clearInterval(tick);
+    if (face) return; pi = (pi + 1) % 7; moon.src = `assets/story/phase-${pi}.png`;
+    cap.dataset.t = cap.textContent = `[ Phase ${String(pi + 1).padStart(2, '0')} / 07 ]`;
+  }, 900);
+  root.querySelectorAll('[data-face]').forEach(li => {
+    li.addEventListener('mouseenter', () => { face = li.dataset.face; pic.classList.add('on'); pic.querySelectorAll('.sx-face').forEach(f => f.classList.toggle('on', f.dataset.k === face)); const n = li.querySelector('[data-sc]').dataset.t ?? li.querySelector('.sx-i').textContent; cap.dataset.t = `[ ${n} / ID ]`; scramble(cap); });
+    li.addEventListener('mouseleave', () => { face = null; pic.classList.remove('on'); });
+  });
+  // MV 스틸컷이 타원 궤도를 따라 천천히 공전 (마우스를 올리면 멈춤)
+  const oval = root.querySelector('.sx-oval'), sts = [...oval.querySelectorAll('.sx-st')];
+  let a0 = 0, hold = false, last = performance.now();
+  oval.addEventListener('mouseenter', () => hold = true); oval.addEventListener('mouseleave', () => hold = false);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const place = () => sts.forEach((s, i) => {
+    const a = a0 + i / sts.length * Math.PI * 2, d = (Math.sin(a) + 1) / 2;
+    s.style.left = 50 + 41 * Math.cos(a) + '%'; s.style.top = 50 + 36 * Math.sin(a) + '%';
+    s.style.scale = .62 + .38 * d; s.style.opacity = .35 + .65 * d; s.style.zIndex = Math.round(d * 100);
+  });
+  const spin = t => {
+    if (!root.isConnected) return;
+    if (!hold && !still) a0 += (t - last) * 0.00006; last = t; place(); requestAnimationFrame(spin);
+  };
+  place(); requestAnimationFrame(spin);
+  const ims = [...root.querySelectorAll('img[data-lb]')], list = ims.map(i => new URL(i.getAttribute('src'), location.href).href);
+  ims.forEach((im, i) => im.addEventListener('click', () => { galList = list; lightbox(i, im); }));
+  requestAnimationFrame(() => root.classList.add('ready'));
+}
+/* ───── 굿즈: 이미지 한 줄 → 누르면 그 사진이 오른쪽 절반으로 날아가며 커지고, 큰 제목이 잘린 채로 올라옴 ───── */
+const GOODS = [
+  { no: '01', name: 'CD Player Package', cat: 'Album', cover: 1, media: ['album-close.webp', 'album-motion.mp4', 'album-top.webp'],
+    meta: [['Contents', 'Box · Cards · CD player'], ['Finish', 'Moon texture, silver']],
+    kr: '달 표면을 그대로 떠낸 실버 박스에 담긴 앨범. 뚜껑을 열면 카드와 같은 크레이터 질감을 입은 CD 플레이어가 궤도처럼 층층이 드러납니다.',
+    en: 'An album housed in a silver box cast from the surface of the moon. Lift the lid and the layers open like an orbit: cards, and a CD player wearing the same crater texture.' },
+  { no: '02', name: 'CD Case', cat: 'Album', thumb: 'cd-slide-in.webp', media: ['album-case.mp4', 'cd-thin.webp', 'cd-case.webp', 'cd-disc.webp'],
+    meta: [['Contents', 'Slip case · Clear case · CD'], ['Tracks', 'Premonition · Question box · Out of Orbit · Rationalization']],
+    kr: '달 표면의 크레이터를 그대로 담은 슬림 케이스. 케이스를 밀어내면 투명 케이스 속 CD가 드러나며, 디스크에는 네 곡의 트랙리스트가 궤도의 선과 함께 새겨져 있습니다.',
+    en: 'A slim slip case carved with the craters of the moon. Slide it open to reveal the CD in a clear case, its disc printed with the four-track list traced by orbital lines.' },
+  { no: '03', name: 'Official Light Stick', cat: 'Light stick', cover: 1, media: ['stick-set.webp', 'stick-glow.mp4'],
+    meta: [['Contents', 'Light stick · Case · Strap · Pouch'], ['Finish', 'Brushed silver']],
+    kr: '달의 곡선을 따라 만든 실버 응원봉. 크레이터 사이로 새어 나오는 달빛처럼 빛나는 창과 SEOREAL 심볼이 새겨진 버튼, 달 표면 케이스와 스트랩, 파우치로 구성됩니다.',
+    en: 'A slim silver light stick drawn from the curves of the moon. Its window glows like moonlight through a crater, and the button carries the SEOREAL symbol. Comes with a moon-textured case, strap, and pouch.' },
+  { no: '04', name: 'Photobook', cat: 'Book', cover: 1, media: ['book-front.webp', 'book-in-1.webp', 'book-in-2.webp', 'book-in-3.webp', 'book-in-4.webp', 'book-in-5.webp', 'book-in-6.webp', 'book-back.webp', 'book-open.webp'],
+    meta: [['Contents', 'Photobook · Mini book'], ['Finish', 'Embossed silver hardcover']],
+    kr: '궤도의 선이 엠보싱된 실버 하드커버 포토북과 미니북. 네 멤버의 컨셉 포토가 펼침면으로 이어집니다.',
+    en: 'An embossed silver hardcover traced with orbital lines, paired with a mini book. Inside, the concept photos of the four members unfold as spreads.' },
+  { no: '05', name: 'Slogan', cat: 'Fan goods', media: ['slogan.webp', 'slogan-mock.webp'],
+    meta: [['Colors', 'Silver · Black']],
+    kr: 'SEOREAL 로고타입과 멤버 이름(SEI · DIAN · YEON · KIEL)을 담은 슬로건으로, 실버와 블랙 두 가지 색상으로 구성됩니다.',
+    en: 'A slogan in two tones, silver and black, printed with the SEOREAL logotype and the members’ names: SEI, DIAN, YEON, KIEL.' },
+  { no: '06', name: 'Ticket & Wristband', cat: 'Asia tour', media: ['ticket.webp', 'band.webp'],
+    meta: [['Tour', 'Asia Tour : The Premiere'], ['Seats', 'VIP · Standard']],
+    kr: 'ASIA TOUR : THE PREMIERE 공연 티켓과 입장 팔찌. 티켓 앞면은 로고타입이 새겨진 달 표면 실버, 뒷면에는 셋리스트가 인쇄되어 있으며, 팔찌는 VIP 좌석은 블랙, 스탠다드 좌석은 실버로 구분됩니다.',
+    en: 'The ticket and entry wristbands for ASIA TOUR : THE PREMIERE. The ticket has a moon-surface silver front with the logotype and the setlist on its black back; the wristbands come in black for VIP seats and silver for standard seats.' },
+  { no: '07', name: 'Autograph Card', cat: 'Photo card', media: ['autograph.webp', 'autograph-yeon.webp', 'autograph-sei.webp', 'autograph-dian.webp', 'autograph-kiel.webp'],
+    meta: [['Set', 'Portrait card · Signature card']],
+    kr: '멤버별 사인 카드. 멤버 사진 카드와 친필 사인 카드가 한 세트로 구성됩니다.',
+    en: 'A signed card for each member: a portrait card paired with a handwritten signature card.' }
+];
+const gSrc = f => `assets/goods/${f}`;
+// 파일별 원본 크기: 사진이 로드되기 전에도 비율대로 자리를 잡게 (새 파일을 넣으면 여기에도 추가)
+const GD_DIM = {"album-close.webp":[1360,768],"album-top.webp":[1400,1000],"autograph-dian.webp":[1670,1252],"autograph-kiel.webp":[1708,1243],"autograph-sei.webp":[1698,1243],"autograph-yeon.webp":[1689,1252],"autograph.webp":[2200,1050],"band.webp":[1142,348],"book-back.webp":[1200,1500],"book-front.webp":[1200,1500],"book-in-1.webp":[1800,1274],"book-in-2.webp":[1800,1274],"book-in-3.webp":[1800,1274],"book-in-4.webp":[1800,1274],"book-in-5.webp":[1800,1274],"book-in-6.webp":[1800,1274],"book-open.webp":[2200,1333],"slogan-mock.webp":[1536,2200],"slogan.webp":[1816,626],"stick-set.webp":[1400,1000],"ticket.webp":[608,440],"cd-slide-in.webp":[1448,1086],"cd-thin.webp":[1254,1254],"cd-case.webp":[1254,1254],"cd-disc.webp":[1428,2000],"album-case.mp4":[1280,824],"album-motion.mp4":[1280,720],"stick-glow.mp4":[2560,1440]};
+const GD_BIG = ['album-motion.mp4', 'album-case.mp4', 'stick-glow.mp4']; // 칸 폭에 꽉 차게 크게 보여줄 파일
+const gWH = f => GD_DIM[f] ? ` width="${GD_DIM[f][0]}" height="${GD_DIM[f][1]}"` : '';
+const gMedia = (f, alt) => f.endsWith('.mp4') ? `<video src="${gSrc(f)}"${gWH(f)} autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${gSrc(f)}"${gWH(f)} alt="${alt}" loading="lazy" data-lb>`;
+const goodsPage = () => `
+<div class="gd" id="pTitle" aria-label="SEOREAL GOODS">
+  <section class="gd-list">
+    <div class="gd-top">
+      <div><p class="sx-w">${sc('[ © ] 2026 SEOREAL')}</p><p class="sx-d">Official goods.<br>Seven pieces from the orbit.</p></div>
+    </div>
+    <ul class="gd-row">${GOODS.map((g, i) => `
+      <li class="gd-it" style="--i:${i}"><button type="button" data-i="${i}" aria-label="${g.name} 자세히 보기">
+        <span class="gd-cap"><span>${sc(`[ ${g.no} ] ${g.cat}`)}</span><b>${g.name}</b></span>
+        <span class="gd-th"><img src="${gSrc(g.thumb || g.media[0])}" alt=""></span>
+      </button></li>`).join('')}</ul>
+    <div class="gd-foot"><p class="sx-d">${sc('[ Select an item · Scroll → ]')}</p><p class="sx-d">[ ${String(GOODS.length).padStart(2, '0')} items ]</p></div>
+  </section>
+  <section class="gd-dt" hidden aria-live="polite"></section>
+</div>`;
+const gNo = n => String(n).padStart(2, '0');
+const goodsInfo = g => `
+      <p class="gd-cat"><span class="gd-mask"><span>[ ${g.no} ] ${g.cat}</span></span></p>
+      <h2 class="gd-title"><span class="gd-mask"><span>${g.name}</span></span></h2>
+      <dl class="gd-meta">${g.meta.map(([k, v]) => `<div class="gd-mask"><span><dt>[ ${k} ]</dt><dd>${v}</dd></span></div>`).join('')}</dl>
+      <div class="gd-txt"><p class="kr"><span class="gd-mask"><span>${g.kr}</span></span></p><p><span class="gd-mask"><span>${g.en}</span></span></p></div>`;
+// 상세: 굿즈 7개가 끊기지 않고 이어지는 한 줄 스크롤. 왼쪽 글자는 굿즈가 바뀔 때마다 같은 모션으로 다시 올라옴
+const goodsDetail = () => `
+  <div class="gd-l">
+    <nav class="gd-nav"><button type="button" class="gd-back">[ ← Index ]</button><span class="gd-count">01 / ${gNo(GOODS.length)}</span><button type="button" class="gd-next">[ Next → ]</button></nav>
+    <div class="gd-info"></div>
+  </div>
+  <div class="gd-r">${GOODS.map((g, i) => `<section class="gd-sec" data-i="${i}">
+    <div class="gd-info gd-minfo">${goodsInfo(g)}</div>
+    ${g.media.map((f, j) => f.grid // { grid: [...], layout } 이면 크기가 다른 칸을 맞물린 그리드 (칸 배치는 style.css의 .l-이름)
+      ? `<div class="gd-m gd-grid l-${f.layout}">${f.grid.map((x, k) => `<figure class="gd-c">${gMedia(x, `${g.name} ${j + 1}-${k + 1}`)}</figure>`).join('')}</div>`
+      : Array.isArray(f) // 배열이면 한 줄에 나란히 (상세컷 배치)
+      ? `<div class="gd-m gd-mrow">${f.map((x, k) => `<figure class="gd-c">${gMedia(x, `${g.name} ${j + 1}-${k + 1}`)}</figure>`).join('')}</div>`
+      : `<figure class="gd-m${GD_BIG.includes(f) ? ' big' : ''}">${gMedia(f, `${g.name} ${j + 1}`)}</figure>`).join('')}</section>`).join('')}
+    <p class="gd-end">[ End of goods ]</p></div>`;
+let goodsBack = null; // 상세 화면이 열려 있으면 Esc가 목록으로 돌아가게
+function initGoods() {
+  const root = pBody.querySelector('.gd'); if (!root) return;
+  const dt = root.querySelector('.gd-dt'), btns = [...root.querySelectorAll('.gd-it button')];
+  const EASE = 'cubic-bezier(.7,0,.2,1)', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = -1, busy = false, swapT = 0, secs = [], info = null, count = null, mio = null;
+  root.querySelectorAll('.gd-list [data-sc]').forEach((s, i) => scramble(s, 150 + i * 60));
+  btns.forEach(b => b.addEventListener('mouseenter', () => b.querySelectorAll('[data-sc]').forEach(s => scramble(s))));
+  const flyClone = (img, from, to) => { // 사진 한 장이 from → to 위치로 날아감
+    const c = img.cloneNode(); c.className = 'gd-fly'; c.removeAttribute('loading');
+    Object.assign(c.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+    document.body.appendChild(c);
+    const a = c.animate([{ left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' },
+      { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px' }], { duration: reduce ? 1 : 950, easing: EASE, fill: 'forwards' });
+    return a.finished.then(() => c);
+  };
+  const reveal = el => { el.classList.remove('show'); void el.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show'))); };
+  const setInfo = (i, first) => { // 왼쪽 글자: 위로 빠졌다가 새 굿즈 글자가 아래에서 올라옴 (매번 같은 모션)
+    if (i === cur && !first) return; cur = i; count.textContent = `${gNo(i + 1)} / ${gNo(GOODS.length)}`;
+    clearTimeout(swapT);
+    const put = () => { info.classList.remove('hide'); info.innerHTML = goodsInfo(GOODS[i]); reveal(info); };
+    if (first || !info.innerHTML) { put(); return; }
+    info.classList.add('hide'); info.classList.remove('show'); swapT = setTimeout(put, reduce ? 1 : 420);
+  };
+  const secTop = i => { const m = secs[i].querySelector('.gd-m'); return Math.max(0, m.getBoundingClientRect().top - dt.getBoundingClientRect().top + dt.scrollTop - Math.max(0, (innerHeight - m.offsetHeight) / 2)); }; // 굿즈 첫 사진이 화면 가운데 오게
+  const activeSec = () => { let k = 0; const mid = innerHeight * .55; secs.forEach((s, j) => { if (s.getBoundingClientRect().top <= mid) k = j; }); return k; };
+  const build = () => {
+    dt.innerHTML = goodsDetail(); secs = [...dt.querySelectorAll('.gd-sec')]; info = dt.querySelector('.gd-l .gd-info'); count = dt.querySelector('.gd-count');
+    dt.querySelector('.gd-back').addEventListener('click', back);
+    dt.querySelector('.gd-next').addEventListener('click', () => dt.scrollTo({ top: secTop((cur + 1) % secs.length), behavior: reduce ? 'auto' : 'smooth' }));
+    dt.addEventListener('scroll', () => { if (!busy) setInfo(activeSec()); }, { passive: true });
+    const ims = [...dt.querySelectorAll('img[data-lb]')], urls = ims.map(im => new URL(im.getAttribute('src'), location.href).href);
+    ims.forEach((im, j) => im.addEventListener('click', () => { galList = urls; lightbox(j, im); }));
+    // 모바일: 굿즈마다 붙은 설명도 화면에 들어올 때 같은 모션
+    mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) reveal(e.target); }), { root: dt, threshold: .25 });
+    dt.querySelectorAll('.gd-minfo').forEach(m => mio.observe(m));
+  };
+  const show = i => {
+    if (busy) return; busy = true;
+    const th = btns[i].querySelector('.gd-th img'), from = th.getBoundingClientRect();
+    if (!secs.length) build();
+    dt.hidden = false; dt.classList.remove('in', 'out'); dt.scrollTop = secTop(i);
+    const first = secs[i].querySelector('.gd-m'), to = first.querySelector('img,video').getBoundingClientRect();
+    root.classList.add('open'); btns.forEach((b, j) => b.closest('li').classList.toggle('pick', j === i));
+    first.classList.add('wait'); info.innerHTML = ''; cur = -1;
+    flyClone(th, from, to).then(c => {
+      first.classList.remove('wait'); requestAnimationFrame(() => c.remove());
+      dt.classList.add('in'); setInfo(i, true); busy = false; goodsBack = back;
+    });
+  };
+  const back = () => {
+    if (busy || cur < 0) return; busy = true; goodsBack = null; clearTimeout(swapT);
+    const k = activeSec(), first = secs[k].querySelector('.gd-m'), img = first.querySelector('img,video');
+    btns.forEach((b, j) => b.closest('li').classList.toggle('pick', j === k));
+    const th = btns[k].querySelector('.gd-th img'), fr = img.getBoundingClientRect();
+    const visible = fr.bottom > 60 && fr.top < innerHeight - 60 && img.tagName === 'IMG';
+    dt.classList.remove('in'); dt.classList.add('out'); info.classList.remove('show');
+    root.classList.remove('open');
+    const done = () => { dt.hidden = true; dt.classList.remove('out'); first.classList.remove('wait'); btns[k].closest('li').classList.remove('pick'); btns[k].focus({ preventScroll: true }); cur = -1; busy = false; };
+    if (!visible) { setTimeout(done, reduce ? 1 : 500); return; }
+    first.classList.add('wait');
+    flyClone(img, fr, th.getBoundingClientRect()).then(c => { done(); requestAnimationFrame(() => c.remove()); });
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  // 세로 휠을 가로 스크롤로 (이미지 줄이 화면보다 길 때)
+  const row = root.querySelector('.gd-row');
+  row.addEventListener('wheel', e => { if (row.scrollWidth > row.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  requestAnimationFrame(() => root.classList.add('ready'));
+}
 const soonPage = (title, ko) => `
     <div class="soon-pg">
       <p class="p-k">COMING IN THE NEXT ORBIT</p><h2 class="p-t" id="pTitle">${title}</h2>
@@ -665,8 +953,8 @@ const soonPage = (title, ko) => `
     </div>`;
 const PANELS_LATER = {};
 const PANELS = {
-  story: () => soonPage('STORY', 'The story will be revealed soon.<br>See you in the next orbit.'),
-  goods: () => soonPage('GOODS', 'Our goods will be revealed soon.<br>See you in the next orbit.'),
+  story: () => storyPage(),
+  goods: () => goodsPage(),
   storyFull: () => `
     <p class="p-k">WORLD</p><h2 class="p-t" id="pTitle">SEE · ORACLE · REAL</h2>
     <div class="video hero">${vid(ASSETS.video.moon)}</div>
@@ -716,7 +1004,7 @@ const PANELS = {
         <small class="cdf-hint">CLICK TO PLAY</small>
       </button>
       <ol class="tracks">${TRACKS.map((t, i) => `<li${t.src ? ' tabindex="0" role="button"' : ' class="off" aria-disabled="true"'}><i>0${i + 1}</i>${t.name}</li>`).join('')}</ol>
-      <hr class="disc-rule">
+      <div class="seek"><span class="seek-t seek-now">0:00</span><div class="seek-tr" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="seek-fill"></i><b class="seek-knob"></b></div><span class="seek-t seek-end">0:00</span></div>
       <section class="lyr" aria-label="가사">
         <div class="lyr-vp"><ol class="lyr-list"></ol></div>
         <img class="lyr-hz" src="assets/music/horizon.jpg" alt="" aria-hidden="true">
@@ -727,7 +1015,7 @@ const PANELS = {
     const sw = t => `<span class="ln_"><span class="ln">${t}</span></span>`;
     return `<div class="gv" id="gv">
       <div class="gv-top">
-        <h2 class="gv-k" id="pTitle">ARCHIVE <b>GALLERY</b></h2>
+        <h2 class="gv-k" id="pTitle"><b>GALLERY</b></h2>
         <nav class="gv-tabs" aria-label="갤러리 섹션">${Object.entries(GAL_SECTIONS).map(([k, v]) => `<button type="button" data-s="${k}">${v.label}</button>`).join('')}</nav>
         <nav class="gv-filter" aria-label="멤버 필터">${['ALL', 'DIAN', 'SEI', 'YEON', 'KIEL'].map(m => `<button type="button" data-m="${m.toLowerCase()}">${m}</button>`).join('')}</nav>
       </div>
@@ -781,26 +1069,28 @@ function route() {
 }
 function open(k) {
   stopBooth();
-  pBody.innerHTML = PANELS[k](); panel.classList.toggle('full', k === 'gallery');
+  pBody.innerHTML = PANELS[k](); panel.classList.toggle('full', k === 'gallery'); panel.classList.toggle('wide', k === 'story' || k === 'goods'); goodsBack = null;
   panel.hidden = false; panel.scrollTop = 0; $('#pClose').focus();
   pBody.querySelectorAll('img[data-m]').forEach(im => {
     const miss = () => im.classList.add('missing');
     im.addEventListener('error', miss); if (im.complete && !im.naturalWidth) miss();
   });
   if (k === 'gallery') initGallery();
+  if (k === 'story') initStory();
+  if (k === 'goods') initGoods();
   if (k === 'music') initCD();
   if (k === 'booth') initBooth();
   pBody.querySelectorAll('.mc').forEach(c => c.addEventListener('click', () => { const on = !c.classList.contains('open'); c.classList.toggle('open', on); c.setAttribute('aria-pressed', on); }));
 }
 function close(push = true) {
   stopBooth();
-  panel.hidden = true; pBody.innerHTML = ''; panel.classList.remove('full');
+  panel.hidden = true; pBody.innerHTML = ''; panel.classList.remove('full', 'wide'); goodsBack = null; document.querySelectorAll('.gd-fly').forEach(c => c.remove());
   if (push && location.hash) history.pushState('', '', location.pathname);
 }
 /* ───── 포토부스: 노트북 카메라 → 옛날 디카 느낌 2컷
    필터: 기본 = 2000년대 디지털카메라(저화질·누런 색감·날아간 하이라이트·노이즈)
          왼쪽으로 넘기면 흑백, 오른쪽으로 넘기면 어안렌즈 (트랙패드 두 손가락 / 터치 스와이프 / 드래그 / ← →)
-   숨겨진 기능: 브이(✌️)나 따봉(👍)을 하면 프레임 하단에 달의 위상 타일(포스터 그래픽)이 차례로 나타남 (MediaPipe 손 인식, 기기 안에서만 처리) ───── */
+   숨겨진 기능: 브이(✌️)나 따봉(👍)을 하면 프레임 하단에 달 타일 영상(배경 투명)이 떠오름 (MediaPipe 손 인식, 기기 안에서만 처리) ───── */
 let boothStream = null, boothBusy = false, boothRAF = 0, boothOff = null;
 function stopBooth() {
   if (boothStream) { boothStream.getTracks().forEach(t => t.stop()); boothStream = null; }
@@ -878,34 +1168,27 @@ function pbProcess(src, dst, mode) {
     dst[j + 3] = 255;
   }
 }
-// 숨겨진 그래픽: 포스터의 달 타일처럼 프레임 하단에 초승달 → 반달 → 보름달 → 반달 → 그믐달
-function moonPath(g, cx, cy, r, p) { // p: 0 삭 · .25 상현 · .5 보름 · .75 하현
-  const wax = p <= .5, k = Math.cos(p * Math.PI * 2); // 1 → -1 (삭 → 보름)
-  g.save(); g.translate(cx, cy); if (!wax) g.scale(-1, 1);
-  g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); // 빛 받는 쪽 가장자리
-  const kx = Math.abs(wax ? k : Math.cos((1 - p) * Math.PI * 2)) * r, cres = (wax ? k : Math.cos((1 - p) * Math.PI * 2)) > 0;
-  g.ellipse(0, 0, Math.max(kx, .01), r, 0, Math.PI / 2, -Math.PI / 2, cres); // 명암 경계선
-  g.closePath(); g.restore();
-}
-const PB_PHASES = [.13, .25, .5, .75, .87];
-function drawMoons(g, a, t, t0) {
-  if (a <= .01) return;
-  const n = PB_PHASES.length, T = 74, gap = 12, w = n * T + (n - 1) * gap, x0 = (PB_DW - w) / 2, y0 = PB_DH - T - 30;
-  g.save();
-  PB_PHASES.forEach((p, i) => {
-    const e = Math.min(1, Math.max(0, (t - t0 - i * .14) / .45)), ease = 1 - Math.pow(1 - e, 3); // 왼쪽부터 차례로
-    const al = a * ease; if (al <= .01) return;
-    const x = x0 + i * (T + gap), y = y0 + (1 - ease) * 18;
-    g.globalAlpha = al * .82; g.fillStyle = '#a7a8ad'; g.fillRect(x, y, T, T); // 회색 타일
-    g.globalAlpha = al; g.lineWidth = 2;
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(x + 1, y + T - 1); g.lineTo(x + 1, y + 1); g.lineTo(x + T - 1, y + 1); g.stroke(); // 엠보싱
-    g.strokeStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.moveTo(x + T - 1, y + 1); g.lineTo(x + T - 1, y + T - 1); g.lineTo(x + 1, y + T - 1); g.stroke();
-    const glow = .6 + .4 * Math.sin(t * 2.2 - i * .9); // 위상을 따라 흐르는 은은한 빛
-    g.shadowColor = `rgba(200,196,255,${.55 * glow})`; g.shadowBlur = 14;
-    g.fillStyle = '#bdb8ff'; moonPath(g, x + T / 2, y + T / 2, T * .3, p); g.fill();
-    g.shadowBlur = 0;
-  });
-  g.restore();
+// 숨겨진 그래픽: 달 타일 영상(assets/booth/moons.mp4)을 프레임 하단에 얹음. 영상의 검정 배경은 매 프레임 투명하게 뺌
+const PB_MOON_W = 960, PB_MOON_H = 316;
+function moonOverlay() {
+  const v = document.createElement('video'); v.src = 'assets/booth/moons.mp4'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+  const c = document.createElement('canvas'); c.width = PB_MOON_W; c.height = PB_MOON_H;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  return {
+    play() { if (v.paused || v.ended) { v.currentTime = 0; v.play().catch(() => { }); return true; } return false; },
+    draw(dst) {
+      if (v.paused || v.ended || v.readyState < 2) return;
+      g.clearRect(0, 0, PB_MOON_W, PB_MOON_H); g.drawImage(v, 0, 0, PB_MOON_W, PB_MOON_H);
+      const im = g.getImageData(0, 0, PB_MOON_W, PB_MOON_H), d = im.data;
+      for (let j = 0; j < d.length; j += 4) {
+        const m = Math.max(d[j], d[j + 1], d[j + 2]), a = Math.min(1, Math.max(0, (m - 16) / 40)); // 어두운 배경 → 투명
+        if (a > 0 && a < 1) { d[j] = Math.min(255, d[j] / a); d[j + 1] = Math.min(255, d[j + 1] / a); d[j + 2] = Math.min(255, d[j + 2] / a); } // 가장자리 검은 테 방지
+        d[j + 3] = a * 255;
+      }
+      g.putImageData(im, 0, 0);
+      dst.drawImage(c, (PB_DW - PB_MOON_W) / 2, PB_DH - PB_MOON_H - 6);
+    }
+  };
 }
 async function initBooth() {
   const root = pBody.querySelector('.pb'); if (!root) return;
@@ -952,7 +1235,7 @@ async function initBooth() {
   const small = document.createElement('canvas'); small.width = PB_SW; small.height = PB_SH;
   const sg = small.getContext('2d', { willReadFrequently: true });
   view.width = PB_DW; view.height = PB_DH; const vg = view.getContext('2d');
-  let orbitUntil = 0, orbitA = 0, orbitT0 = 0, lastG = 0;
+  const moons = moonOverlay(); let lastG = 0;
   const loop = now => {
     if (!root.isConnected || !boothStream) return;
     const vw = video.videoWidth, vh = video.videoHeight;
@@ -972,15 +1255,12 @@ async function initBooth() {
         try {
           const r = gestureRec.recognizeForVideo(video, now), c = r.gestures?.[0]?.[0];
           if (c && (c.categoryName === 'Victory' || c.categoryName === 'Thumb_Up') && c.score > .6) {
-            if (orbitUntil < now) { buzz(20); if (orbitA < .05) orbitT0 = now / 1000; }
-            orbitUntil = now + 2600;
+            if (moons.play()) buzz(20); // 재생 중이 아니면 처음부터 다시
           }
         } catch (e) { }
       }
-      if (PB_FORCE_ORBIT && !orbitUntil) orbitT0 = now / 1000;
-      if (PB_FORCE_ORBIT) orbitUntil = now + 1000; // 작업 확인용: ?orbit
-      orbitA = now < orbitUntil ? 1 : lerp(orbitA, 0, .08);
-      drawMoons(vg, orbitA, now / 1000, orbitT0);
+      if (PB_FORCE_ORBIT) moons.play(); // 작업 확인용: ?orbit
+      moons.draw(vg);
     }
     boothRAF = requestAnimationFrame(loop);
   };
@@ -1072,6 +1352,25 @@ function initCD() {
   });
   markTrack(); renderLyrics();
 
+  /* 재생바: 곡 앞 무음(start)~끝(end) 구간을 0~100%로. 누르거나 끌어서 이동, ←→ 5초 */
+  const sk = pBody.querySelector('.seek-tr'), skFill = sk.querySelector('.seek-fill'), skKnob = sk.querySelector('.seek-knob');
+  const skNow = pBody.querySelector('.seek-now'), skEnd = pBody.querySelector('.seek-end');
+  const span = () => { const t = TRACKS[curTrack], a = t.start || 0, b = t.end || song.duration; return [a, isFinite(b) && b > a ? b : 0]; };
+  const fmt = x => { x = Math.max(0, Math.floor(x)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; };
+  let skDrag = -1;
+  const skFrac = e => { const r = sk.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+  const skSeek = f => { const [a, b] = span(); if (!b) return; song.currentTime = a + f * (b - a); };
+  const skDraw = () => {
+    const [a, b] = span(); const f = skDrag >= 0 ? skDrag : b ? Math.min(1, Math.max(0, (song.currentTime - a) / (b - a))) : 0;
+    skFill.style.transform = `scaleX(${f})`; skKnob.style.left = f * 100 + '%';
+    skNow.textContent = fmt(f * (b - a)); skEnd.textContent = b ? fmt(b - a) : '0:00'; sk.setAttribute('aria-valuenow', Math.round(f * 100));
+  };
+  sk.addEventListener('pointerdown', e => { sk.setPointerCapture(e.pointerId); skDrag = skFrac(e); sk.classList.add('drag'); });
+  sk.addEventListener('pointermove', e => { if (skDrag >= 0) skDrag = skFrac(e); });
+  const skUp = () => { if (skDrag < 0) return; skSeek(skDrag); skDrag = -1; sk.classList.remove('drag'); if (song.paused) song.play().catch(() => { }); };
+  sk.addEventListener('pointerup', skUp); sk.addEventListener('pointercancel', skUp);
+  sk.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); song.currentTime = Math.max(0, song.currentTime + (e.key === 'ArrowLeft' ? -5 : 5)); });
+
   let rot = 0, spd = 0, last = performance.now();
   const set = on => {
     cdf.classList.toggle('flipped', on); cdf.classList.toggle('playing', on);
@@ -1087,7 +1386,7 @@ function initCD() {
     const dt = Math.min((now - last) / 1000, .05); last = now;
     spd = lerp(spd, song.paused ? 0 : 200, song.paused ? .025 : .03); // 200°/s ≈ 33rpm, 멈출 땐 관성으로 천천히
     rot = (rot + spd * dt) % 360; imgs.forEach(i => { i.style.rotate = rot + 'deg'; });
-    lyrShow(lyrAt(song.currentTime));
+    lyrShow(lyrAt(song.currentTime)); skDraw();
     const end = TRACKS[curTrack].end; if (end && !song.paused && song.currentTime >= end) { song.pause(); onEnd(); } // 곡 끝의 잡음 구간은 재생 안 함
     requestAnimationFrame(loop);
   };
@@ -1143,6 +1442,7 @@ const CONCEPT = [
 const SERIES = { 1: 'Concept photo 1 · Close-up', 2: 'Concept photo 2 · On the Light', 3: 'Concept photo 3 · Profile' };
 const cap = w => w[0].toUpperCase() + w.slice(1);
 // 섹션 공통 형식: { src, title, cat, info, no, m }
+const GAL_COVERS = ['assets/concept/cover-front.jpg', 'assets/concept/cover-back.jpg'];
 const GAL_SECTIONS = {
   photobook: { label: 'PHOTOBOOK', items: GAL_INFO.map(([cat, title, info, no], i) => ({ src: ASSETS.gallery[i], title, cat, info, no, m: '' })) },
   concept: { label: 'CONCEPT PHOTO', filter: true, split: true, items: CONCEPT.map(([m, sr, cut, f]) => ({ src: `assets/concept/${f}.jpg`, title: m ? `${cap(m)} · ${cut}` : cut, cat: SERIES[sr], info: '', no: '', m })) },
@@ -1163,33 +1463,37 @@ function initGallery() {
   };
   const build = () => {
     const S = GAL_SECTIONS[sec];
-    items = S.items.filter(it => mem === 'all' || !S.filter || it.m === mem); n = items.length;
+    items = S.items.filter(it => mem === 'all' || !S.filter || it.m === mem);
+    const gItems = items; // 그리드는 표지 없이
+    if (sec === 'photobook') items = [{ src: GAL_COVERS[0], title: 'Front Cover', cat: 'The First Mini Album', info: 'Out of Orbit', no: '', m: '', cover: 1 }, ...items, { src: GAL_COVERS[1], title: 'Back Cover', cat: 'The First Mini Album', info: 'Out of Orbit', no: '', m: '', cover: 1 }];
+    n = items.length;
     items.forEach((it, i) => { if (!it.no && S.filter) it._no = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); else it._no = it.no; });
     galList = items.map(it => new URL(it.src, location.href).href);
     list.innerHTML = items.map((it, i) => `<li><button type="button" data-i="${i}">${it.title}</button></li>`).join('');
     col.innerHTML = items.map((it, i) => `<button type="button" class="gv-it" data-i="${i}" aria-label="${it.title} 크게 보기"><img src="${it.src}" alt=""></button>`).join('');
-    grid.innerHTML = `<div class="gv-mas">${items.map((it, i) => `<button type="button" data-i="${i}"><img src="${it.src}" alt="" loading="lazy"><span>${it.title}</span></button>`).join('')}</div>`;
+    grid.innerHTML = `<div class="gv-mas">${gItems.map((it, i) => `<button type="button" data-i="${i}"><img src="${it.src}" alt="" loading="lazy"><span>${it.title}</span></button>`).join('')}</div>`;
     // 분할 레이아웃(컨셉 포토): 왼쪽 정보 고정 · 오른쪽 큰 사진이 세로로 스크롤
     split = !!S.split; gv.classList.toggle('split', split);
-    rp.innerHTML = split ? items.map((it, i) => `<figure class="gv-fig" data-i="${i}"><span class="gv-fno">${String(i + 1).padStart(2, '0')}</span><img src="${it.src}" alt="${it.title}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>`).join('') : '';
+    rp.innerHTML = split ? items.map((it, i) => `<figure class="gv-fig${i % 2 ? ' r' : ''}" data-i="${i}"><span class="gv-fno">${String(i + 1).padStart(2, '0')}</span><img src="${it.src}" alt="${it.title}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>`).join('') : '';
     figs = [...rp.children]; rp.scrollTop = 0;
+    const itemList = galList, gridList = gItems.map(it => new URL(it.src, location.href).href);
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { root: rp, rootMargin: '0px 0px -8% 0px' });
-    figs.forEach((f, i) => { io.observe(f); f.addEventListener('click', () => lightbox(i)); });
+    figs.forEach((f, i) => { io.observe(f); f.addEventListener('click', () => { galList = itemList; lightbox(i, f.querySelector('img')); }); });
     its = [...col.children]; lis = [...list.children]; asp = its.map(() => 1.4);
     its.forEach((b, i) => {
       const im = b.querySelector('img'), set = () => { asp[i] = im.naturalWidth / im.naturalHeight || 1.4; };
       if (im.complete && im.naturalWidth) set(); else im.addEventListener('load', set);
-      b.addEventListener('click', () => { if (i === cur) lightbox(i); else target = i; });
+      b.addEventListener('click', () => { target = i; galList = itemList; lightbox(i, b); });
     });
     lis.forEach((li, i) => li.firstElementChild.addEventListener('click', () => { target = i; }));
-    grid.querySelectorAll('button').forEach(b => b.addEventListener('click', () => lightbox(+b.dataset.i)));
+    grid.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { galList = gridList; lightbox(+b.dataset.i, b.querySelector('img')); }));
     pos = target = 0; cur = -1;
     gv.querySelectorAll('.gv-tabs button').forEach(b => b.classList.toggle('on', b.dataset.s === sec));
     gv.querySelectorAll('.gv-filter button').forEach(b => b.classList.toggle('on', b.dataset.m === mem));
     gv.classList.toggle('has-filter', !!S.filter);
   };
-  const showGrid = on => { grid.hidden = !on; gv.classList.toggle('grid-on', on); $('#gvGridBtn').textContent = on ? 'CLOSE' : 'GRID'; };
+  const showGrid = on => { grid.hidden = !on; gv.classList.toggle('grid-on', on); $('#gvGridBtn').textContent = on ? 'LIST' : 'GRID'; };
   gv.querySelectorAll('.gv-tabs button').forEach(b => b.addEventListener('click', () => { if (sec === b.dataset.s) return; sec = b.dataset.s; mem = 'all'; showGrid(false); build(); }));
   gv.querySelectorAll('.gv-filter button').forEach(b => b.addEventListener('click', () => { if (mem === b.dataset.m) return; mem = b.dataset.m; build(); }));
   $('#gvGridBtn').addEventListener('click', () => showGrid(grid.hidden));
@@ -1221,7 +1525,7 @@ function initGallery() {
     const vh = innerHeight, H = Math.min(vh * .34, innerWidth * .19), gap = H * .06;
     gv.style.setProperty('--H', H + 'px');
     const ys = [], yy = [];
-    for (let i = 0; i < n; i++) ys.push(1 - .42 * Math.min(1, Math.abs(i - pos)));
+    for (let i = 0; i < n; i++) ys.push((1 - .42 * Math.min(1, Math.abs(i - pos))) * (items[i].cover ? .72 : 1)); // 표지는 펼침면보다 작게 (간격은 같게)
     for (let i = 0; i < n; i++) yy.push(i ? yy[i - 1] + (H * ys[i - 1] + H * ys[i]) / 2 + gap : 0);
     const f = Math.max(0, Math.min(n - 1, Math.floor(pos))), c = n ? yy[f] + ((yy[Math.min(f + 1, n - 1)] - yy[f]) * (pos - f)) : 0;
     for (let i = 0; i < n; i++) {
@@ -1238,21 +1542,132 @@ function initGallery() {
   })();
   requestAnimationFrame(() => gv.classList.add('in'));
 }
-function lightbox(i) {
-  if (!galList.length) return;
-  galIdx = (i + galList.length) % galList.length;
-  const lb = $('#lightbox'); lb.querySelector('img').src = galList[galIdx]; lb.hidden = false;
+/* 라이트박스: 사진들이 세로로 이어진 화면 — 위아래 스크롤로 자연스럽게 넘김
+   확대: 사진 클릭 · +/- 키 (핀치 확대 없음) (확대 중엔 스크롤이 사진 안 이동으로 바뀜) */
+const LB = { s: 1, x: 0, y: 0 }, LBT = { s: 1, x: 0, y: 0 };
+const lbEl = $('#lightbox'), lbSc = lbEl.querySelector('.lb-sc'), LB_MAX = 6;
+let lbImg = null, lbRaf = 0, lbBuilt = '';
+function lbDraw() {
+  if (lbImg) lbImg.style.transform = `translate(${LB.x}px,${LB.y}px) scale(${LB.s})`;
+  lbEl.classList.toggle('zoomed', LBT.s > 1.01);
 }
+function lbTick() {
+  const k = .25;
+  LB.s += (LBT.s - LB.s) * k; LB.x += (LBT.x - LB.x) * k; LB.y += (LBT.y - LB.y) * k;
+  if (Math.abs(LBT.s - LB.s) < .001 && Math.abs(LBT.x - LB.x) < .2 && Math.abs(LBT.y - LB.y) < .2) { Object.assign(LB, LBT); lbDraw(); lbRaf = 0; return; }
+  lbDraw(); lbRaf = requestAnimationFrame(lbTick);
+}
+const lbGo = () => { if (!lbRaf) lbRaf = requestAnimationFrame(lbTick); };
+const lbFigs = () => [...lbSc.children];
+const lbNear = () => { // 화면 가운데에 있는 사진 번호
+  const c = lbSc.scrollTop + lbSc.clientHeight / 2; let best = 0, bd = 1e9;
+  lbFigs().forEach((f, i) => { const d = Math.abs(f.offsetTop + f.offsetHeight / 2 - c); if (d < bd) { bd = d; best = i; } });
+  return best;
+};
+function lbPick(img) { // 확대할 사진 정하기 (다른 사진이면 이전 사진은 원래대로)
+  if (img === lbImg) return;
+  if (lbImg) lbImg.style.transform = '';
+  lbImg = img; Object.assign(LB, { s: 1, x: 0, y: 0 }); Object.assign(LBT, LB);
+}
+function lbClamp() {
+  const w = lbImg.offsetWidth * LBT.s, h = lbImg.offsetHeight * LBT.s;
+  const mx = Math.max(0, (w - innerWidth) / 2 + 60), my = Math.max(0, (h - innerHeight) / 2 + 60);
+  LBT.x = Math.min(mx, Math.max(-mx, LBT.x)); LBT.y = Math.min(my, Math.max(-my, LBT.y));
+}
+function lbZoom(s2, px, py) { // (px,py) 지점을 기준으로 확대
+  if (!lbImg) lbPick(lbFigs()[lbNear()].firstElementChild);
+  const r = lbImg.parentNode.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  if (px == null) { px = cx; py = cy; }
+  s2 = Math.min(LB_MAX, Math.max(1, s2));
+  const k = 1 - s2 / LBT.s;
+  LBT.x += (px - cx - LBT.x) * k; LBT.y += (py - cy - LBT.y) * k; LBT.s = s2;
+  if (s2 === 1) { LBT.x = 0; LBT.y = 0; }
+  lbClamp(); lbGo();
+}
+function lbUnzoom() { if (lbImg) { lbImg.style.transform = ''; lbImg = null; } Object.assign(LB, { s: 1, x: 0, y: 0 }); Object.assign(LBT, LB); lbEl.classList.remove('zoomed'); }
+let lbFrom = null, lbT = 0;
+const LB_EASE = 'cubic-bezier(.2,.8,.2,1)';
+function lbFly(img, from, back) { // 누른 사진 자리 ↔ 크게 보기 자리 사이를 부드럽게 이동·확대
+  const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
+  if (!a.width || !b.width) return false;
+  const d = `${a.left + a.width / 2 - (b.left + b.width / 2)}px ${a.top + a.height / 2 - (b.top + b.height / 2)}px`, k = String(a.width / b.width);
+  img.style.transition = 'none';
+  if (back) { img.style.translate = '0px 0px'; img.style.scale = '1'; } else { img.style.translate = d; img.style.scale = k; }
+  void img.offsetWidth;
+  img.style.transition = `translate .5s ${LB_EASE},scale .5s ${LB_EASE}`;
+  if (back) { img.style.translate = d; img.style.scale = k; } else { img.style.translate = '0px 0px'; img.style.scale = '1'; }
+  return true;
+}
+function lightbox(i, from) {
+  if (!galList.length) return;
+  clearTimeout(lbT);
+  const key = galList.join('|');
+  if (lbBuilt !== key) { lbBuilt = key; lbSc.innerHTML = galList.map(u => `<figure class="lb-f"><img src="${u}" alt="" loading="lazy" draggable="false"></figure>`).join(''); }
+  lbUnzoom(); lbEl.classList.remove('closing'); lbEl.classList.add('opening'); lbEl.hidden = false;
+  galIdx = (i + galList.length) % galList.length;
+  const f = lbFigs()[galIdx], img = f.firstElementChild; img.loading = 'eager';
+  lbFigs().forEach(x => x.classList.toggle('src', x === f));
+  lbSc.scrollTop = f.offsetTop + f.offsetHeight / 2 - lbSc.clientHeight / 2;
+  lbFrom = from || null;
+  const go = () => { if (lbFrom) lbFly(img, lbFrom); };
+  if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+  requestAnimationFrame(() => requestAnimationFrame(() => lbEl.classList.remove('opening'))); // 반투명 배경이 서서히 깔림
+}
+function lbClose() { // 닫기: 보던 사진이 처음 누른 사진이면 그 자리로 돌아가며 작아지고, 배경은 서서히 걷힘
+  if (lbEl.hidden || lbEl.classList.contains('closing')) return;
+  lbUnzoom();
+  const f = lbFigs()[lbNear()], img = f && f.firstElementChild;
+  const fly = lbFrom && f && f.classList.contains('src') && lbFrom.isConnected && lbFly(img, lbFrom, true);
+  if (!fly) lbFigs().forEach(x => x.classList.remove('src'));
+  lbEl.classList.add('closing');
+  lbT = setTimeout(() => {
+    lbEl.hidden = true; lbEl.classList.remove('closing');
+    lbFigs().forEach(x => { const im = x.firstElementChild; im.style.transition = 'none'; im.style.translate = ''; im.style.scale = ''; });
+  }, 480);
+}
+const lbJump = d => { lbUnzoom(); const f = lbFigs()[Math.min(lbFigs().length - 1, Math.max(0, lbNear() + d))]; lbSc.scrollTo({ top: f.offsetTop + f.offsetHeight / 2 - lbSc.clientHeight / 2, behavior: 'smooth' }); };
 addEventListener('keydown', e => {
-  if ($('#lightbox').hidden) return;
-  if (e.key === 'ArrowRight') lightbox(galIdx + 1); else if (e.key === 'ArrowLeft') lightbox(galIdx - 1);
+  if (lbEl.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); lbJump(1); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); lbJump(-1); }
+  else if (e.key === '+' || e.key === '=') lbZoom(LBT.s * 1.6);
+  else if (e.key === '-' || e.key === '_') lbZoom(LBT.s / 1.6);
+  else if (e.key === '0') lbZoom(1);
 });
-$('#lightbox').addEventListener('click', e => { e.currentTarget.hidden = true; });
+lbEl.addEventListener('wheel', e => {
+  if (e.ctrlKey) { e.preventDefault(); return; } // 핀치 확대는 안 씀 (브라우저 확대도 막음)
+  if (LBT.s > 1.01) { e.preventDefault(); LBT.x -= e.deltaX; LBT.y -= e.deltaY; lbClamp(); LB.x = LBT.x; LB.y = LBT.y; lbDraw(); } // 확대 중 스크롤 = 사진 안 이동
+  // 확대 안 했으면 그냥 기본 스크롤
+}, { passive: false });
+lbEl.addEventListener('gesturestart', e => e.preventDefault()); lbEl.addEventListener('gesturechange', e => e.preventDefault()); // 사파리 핀치 막기
+const lbPts = new Map(); let lbMoved = 0, lbPinch = null, lbDown = null;
+lbEl.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button) return;
+  lbPts.set(e.pointerId, { x: e.clientX, y: e.clientY }); lbMoved = 0; lbDown = e.target;
+  if (LBT.s > 1.01 || lbPts.size === 2) lbEl.setPointerCapture(e.pointerId);
+});
+lbEl.addEventListener('pointermove', e => {
+  const p = lbPts.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; lbMoved += Math.abs(dx) + Math.abs(dy);
+  if (lbPts.size === 1 && LBT.s > 1.01) { LBT.x += dx; LBT.y += dy; lbClamp(); LB.x = LBT.x; LB.y = LBT.y; lbDraw(); lbEl.classList.add('drag'); }
+});
+const lbUp = e => {
+  if (!lbPts.delete(e.pointerId)) return;
+  if (lbPts.size < 2) lbPinch = null;
+  lbEl.classList.remove('drag');
+  if (lbPts.size || lbMoved > 6 || e.type === 'pointercancel') return;
+  const img = lbDown && lbDown.tagName === 'IMG' && lbDown.closest('.lb-f') ? lbDown : null;
+  if (lbDown && lbDown.closest('.lb-x')) lbClose();
+  else if (img) { if (img !== lbImg) lbPick(img); lbZoom(LBT.s >= LB_MAX - .01 ? 1 : LBT.s * 2, e.clientX, e.clientY); } // 사진 클릭 = 더 크게
+  else if (LBT.s > 1.01) lbZoom(1); // 확대 중 빈 곳 클릭 = 원래 크기
+  else lbClose(); // 빈 곳 클릭 = 닫기
+};
+lbEl.addEventListener('pointerup', lbUp); lbEl.addEventListener('pointercancel', lbUp);
 addEventListener('hashchange', route);
 $('#pClose').addEventListener('click', () => close());
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('#lightbox').hidden) $('#lightbox').hidden = true; else if (!panel.hidden) close();
+  if (!lbEl.hidden) lbClose(); else if (goodsBack) goodsBack(); else if (!panel.hidden) close();
 });
 /* ───── 메뉴: 글자만, 호버한 메뉴 앞에 블랙홀 심볼 ───── */
 const fil = (sx, sy) => `<path d="M225 662Q262 662 273 620L300 700Z" transform="translate(${sx < 0 ? 1400 : 0} ${sy < 0 ? 1400 : 0}) scale(${sx} ${sy})"/>`;
