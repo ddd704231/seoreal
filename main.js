@@ -299,13 +299,24 @@ function playImpact() {
   const n = actx.createBufferSource(); n.buffer = noiseBuf; const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
   const ng = actx.createGain(); env(ng, t0, [[.01, .5], [.7, .0001]]); n.connect(hp).connect(ng).connect(master); n.start(t0); n.stop(t0 + .8);
 }
-function startAmbient() {
+const AMB = .3; // 배경음 크기
+function startAmbient() { // 노트북 스피커에서도 들리도록: 낮은 드론 + 중음역 패드 + 우주 바람
   if (!audio() || ambient) return; const t0 = actx.currentTime;
-  ambient = actx.createGain(); ambient.gain.setValueAtTime(.0001, t0); ambient.gain.exponentialRampToValueAtTime(.16, t0 + 4); ambient.connect(master);
+  ambient = actx.createGain(); ambient.gain.setValueAtTime(.0001, t0); ambient.gain.exponentialRampToValueAtTime(AMB, t0 + 4); ambient.connect(master);
   const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600; lp.connect(ambient);
   for (const [f, v] of [[55, .5], [55.35, .5], [82.4, .28], [164.8, .08]]) { const o = actx.createOscillator(); o.frequency.value = f; const g = actx.createGain(); g.gain.value = v; o.connect(g).connect(lp); o.start(); }
   const n = actx.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const ng = actx.createGain(); ng.gain.value = .25; n.connect(ng).connect(lp); n.start();
   const lfo = actx.createOscillator(); lfo.frequency.value = .07; const lg = actx.createGain(); lg.gain.value = 260; lfo.connect(lg).connect(lp.frequency); lfo.start();
+  // 패드: 부드러운 화음이 천천히 숨 쉬듯 (A · E · A · C#)
+  const pad = actx.createBiquadFilter(); pad.type = 'lowpass'; pad.frequency.value = 1400; pad.Q.value = .4;
+  const pg = actx.createGain(); pg.gain.value = .9; pad.connect(pg).connect(ambient);
+  const breath = actx.createOscillator(); breath.frequency.value = .05; const bg = actx.createGain(); bg.gain.value = .35; breath.connect(bg).connect(pg.gain); breath.start();
+  for (const [f, v] of [[220, .32], [220.7, .32], [329.6, .2], [440, .12], [554.4, .06]]) { const o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; const g = actx.createGain(); g.gain.value = v; o.connect(g).connect(pad); o.start(); }
+  // 우주 바람: 대역을 천천히 오르내리는 노이즈
+  const wind = actx.createBufferSource(); wind.buffer = noiseBuf; wind.loop = true; wind.playbackRate.value = 1.7;
+  const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = .8;
+  const wg = actx.createGain(); wg.gain.value = 2; wind.connect(bp).connect(wg).connect(ambient); wind.start();
+  const sweep = actx.createOscillator(); sweep.frequency.value = .04; const sg = actx.createGain(); sg.gain.value = 500; sweep.connect(sg).connect(bp.frequency); sweep.start();
 }
 $('#snd').addEventListener('click', () => {
   soundOn = !soundOn;
@@ -1300,7 +1311,7 @@ async function initBooth() {
 /* ───── CD ↔ 노래 연동: 트랙을 고르면 노래와 가사가 함께 바뀜. CD를 누르면 재생/정지 ───── */
 let song = null, curTrack = 2;
 const songBlobs = {}; // 서버가 Range 요청을 지원 안 해도 가사 클릭 이동이 되도록 파일을 통째로 받아 둠
-function duck(on) { if (ambient && actx) ambient.gain.setTargetAtTime(on ? .0001 : .16, actx.currentTime, .4); } // 노래 나올 땐 배경음 줄이기
+function duck(on) { if (ambient && actx) ambient.gain.setTargetAtTime(on ? .0001 : AMB, actx.currentTime, .4); } // 노래 나올 땐 배경음 줄이기
 function trackSrc(i) {
   const src = TRACKS[i].src;
   if (!songBlobs[src]) songBlobs[src] = fetch(src).then(r => r.ok ? r.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null);
